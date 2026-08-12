@@ -1,0 +1,36 @@
+# Environment files (NEVER commit secrets!)
+.env
+*.env
+.env.*
+!.env.example
+!fact_check_system/.env.example
+
+# Python cache & build outputs
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+build/
+dist/
+*.egg-info/
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Log files & local test outputs
+*.log
+fact_check_results.json
+
+# IDE and OS specific files
+.idea/
+.vscode/
+*.sublime-workspace
+*.sublime-project
+.DS_Store
+Thumbs.db
