@@ -71,9 +71,9 @@ def run_fact_check(claim: str, config_override: Dict[str, Any] = None) -> FactCh
     # Configuration for the graph invocation (e.g., recursion limit)
     # Get recursion limit from env var or use default
     try:
-        recursion_limit = int(os.getenv("LANGGRAPH_RECURSION_LIMIT", "15"))
+        recursion_limit = int(os.getenv("LANGGRAPH_RECURSION_LIMIT", "25"))
     except ValueError:
-        recursion_limit = 15
+        recursion_limit = 25
         logger.warning(f"Invalid LANGGRAPH_RECURSION_LIMIT env var. Using default: {recursion_limit}")
 
     # Apply overrides if provided

@@ -380,6 +380,12 @@ def should_continue(state: AgentState) -> str:
     messages = state["messages"]
     last_message = messages[-1] if messages else None
 
+    # Safeguard: If we have gathered 3 or more research steps, conclude investigation
+    steps = state.get("intermediate_steps", [])
+    if len(steps) >= 3:
+        logger.info(f"Sufficient research steps ({len(steps)}) gathered. Concluding investigation and generating final answer.")
+        return "generate_final_answer"
+
     if isinstance(last_message, AIMessage) and getattr(last_message, 'tool_calls', None):
         tool_calls = last_message.tool_calls
         for tc in tool_calls:

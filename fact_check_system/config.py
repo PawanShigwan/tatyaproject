@@ -40,12 +40,12 @@ load_dotenv()
 
 # ── Groq (Primary LLM) ──────────────────────────────────────
 GROQ_API_KEY = os.getenv("GROQ_API_KEY")
-GROQ_MODEL = os.getenv("GROQ_MODEL", "llama-3.1-8b-instant")
-GROQ_PARSER_MODEL = os.getenv("GROQ_PARSER_MODEL", "llama-3.1-8b-instant")
+GROQ_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-20b")
+GROQ_PARSER_MODEL = os.getenv("GROQ_PARSER_MODEL", "openai/gpt-oss-20b")
 
 # ── Gemini ───────────────────────────────────────────────────
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
-GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash-preview-04-17")
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
 
 # ── Search / News APIs ───────────────────────────────────────
 TAVILY_API_KEY = os.getenv("TAVILY_API_KEY2")
@@ -63,7 +63,7 @@ LOW_CONFIDENCE_THRESHOLD = float(os.getenv("LOW_CONFIDENCE_THRESHOLD", "0.3"))
 # ── LLM Factories ────────────────────────────────────────────
 
 def get_primary_llm(streaming: bool = False):
-    """Get the primary LLM client (Groq – llama-3.3-70b-versatile by default)."""
+    """Get the primary LLM client (Groq – openai/gpt-oss-20b by default)."""
     if not GROQ_API_KEY:
         raise ValueError("GROQ_API_KEY not set. Cannot create primary LLM client.")
     from langchain_groq import ChatGroq
@@ -72,6 +72,7 @@ def get_primary_llm(streaming: bool = False):
         model=GROQ_MODEL,
         streaming=streaming,
         temperature=0.0,
+        max_tokens=800,
     )
 
 
@@ -87,6 +88,7 @@ def get_azure_openai_parser_llm():
         model=GROQ_PARSER_MODEL,
         temperature=0.1,
         max_retries=3,
+        max_tokens=800,
     )
 
 
@@ -134,7 +136,8 @@ def get_wikidata_client():
             "search": search_term,
             "limit": limit,
         }
-        response = requests.get(WIKIDATA_API_ENDPOINT, params=params)
+        headers = {"User-Agent": "TathyaFactChecker/1.0 (contact: user@example.com)"}
+        response = requests.get(WIKIDATA_API_ENDPOINT, params=params, headers=headers)
         if response.status_code == 200:
             return response.json()
         raise Exception(
@@ -152,7 +155,8 @@ def get_entity_details(entity_id: str, language: str = "en"):
         "ids": entity_id,
         "languages": language,
     }
-    response = requests.get(WIKIDATA_API_ENDPOINT, params=params)
+    headers = {"User-Agent": "TathyaFactChecker/1.0 (contact: user@example.com)"}
+    response = requests.get(WIKIDATA_API_ENDPOINT, params=params, headers=headers)
     if response.status_code == 200:
         return response.json()
     raise Exception(

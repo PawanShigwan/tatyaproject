@@ -39,10 +39,10 @@ Open `.env` in your preferred editor (VS Code, Notepad, Vim, etc.) and replace t
 | Variable Name | Required? | Service / Purpose | Default / Recommended Value |
 | :--- | :---: | :--- | :--- |
 | `GROQ_API_KEY` | **Yes** | Primary LLM Reasoning Engine (Groq) | `gsk_...` |
-| `GROQ_MODEL` | **Yes** | Groq Model ID | `llama-3.1-8b-instant` |
-| `GROQ_PARSER_MODEL` | **Yes** | Fast parsing model | `llama-3.1-8b-instant` |
+| `GROQ_MODEL` | **Yes** | Groq Model ID | `openai/gpt-oss-20b` |
+| `GROQ_PARSER_MODEL` | **Yes** | Fast parsing model | `openai/gpt-oss-20b` |
 | `GEMINI_API_KEY` | **Yes** | Google Search & Grounding Tool | `AIzaSy...` or preview token |
-| `GEMINI_MODEL` | **Yes** | Gemini Model ID | `gemini-2.5-flash-preview-04-17` |
+| `GEMINI_MODEL` | **Yes** | Gemini Model ID | `gemini-2.5-flash` |
 | `TAVILY_API_KEY2` / `TAVILY_API_KEY` | **Yes** | Web Search & Evidence Gathering | `tvly-...` |
 | `NEWS_API_KEY` | **Yes** | Recent News & Media Query Tool | 32-character key from NewsAPI |
 | `HIGH_CONFIDENCE_THRESHOLD` | Optional | Verdict confidence cutoff | `0.8` |
